@@ -1,0 +1,34 @@
+# Hermes Agent 配置文件示例（简化版）
+# 实际配置通过 MCP 工具与 OpenClaw 网关交互
+
+gateway:
+  host: "localhost"
+  port: 8080
+  rapidapi_key: "${RAPIDAPI_KEY}"  # 环境变量注入
+
+agents:
+  deploy:
+    max_retries: 3
+    timeout: 600  # seconds
+  monitor:
+    check_interval: 60
+    auto_heal: true
+  publish:
+    platforms:
+      - weixin
+      - feishu
+
+models:
+  primary: "claude-3-opus"  # 主力模型
+  fallback: "deepseek-chat" # 降级模型
+  fast: "gpt-4o-mini"      # 快速任务
+
+tools:
+  enabled:
+    - docker
+    - nginx
+    - ssl_letsencrypt
+    - uptime_kuma
+    - r2_upload
+    - mysql_backup
+    - redis_flush

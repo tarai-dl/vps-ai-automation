@@ -11,6 +11,26 @@
 - **API 变现**：RapidAPI 上架自有 API，自动化收入管道
 - **事件驱动**：Webhook 订阅 + 长期记忆 + 多 Agent 并行协作
 
+## 开源组件
+
+### vpsctl —— 零依赖 VPS 运维巡检 CLI 工具箱
+
+本仓库首个开源组件，纯 Python 标准库实现（Python 3.10+），无任何第三方运行时依赖。
+专为 Agent 自动化巡检场景设计：所有子命令支持 `--json` 结构化输出，可直接被 AI 流水线消费。
+
+```bash
+python3 -m vpsctl doctor --json          # 一键巡检（disk/memory/docker/certs 汇总）
+python3 -m vpsctl disk --warn 80 --fail 90   # 磁盘使用率巡检，阈值可调
+python3 -m vpsctl memory                 # 内存与 swap 巡检
+python3 -m vpsctl docker --json          # Docker 容器状态巡检（无 docker 时优雅降级 skip）
+python3 -m vpsctl cert example.com --hosts a.com,b.com   # TLS 证书到期检查
+python3 -m vpsctl ports --public-only    # 端口监听清单（可过滤回环绑定）
+```
+
+退出码语义：存在 warn/fail 项返回 `1`，全部健康返回 `0`，可直接用于 cron 告警脚本与 Agent 自愈流水线。
+
+测试：`python3 -m pytest tests/`（49 个测试，fixture + mock，不依赖真实 docker/网络）。
+
 ## 技术栈
 
 - **Agent 框架**：OpenClaw (网关/技能), Hermes Agent (orchestration)

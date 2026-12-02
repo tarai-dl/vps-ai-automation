@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vpsctl"
+version = "0.1.0"
+description = "零依赖 VPS 运维巡检 CLI 工具箱（纯 Python 标准库实现）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["vps", "ops", "monitoring", "cli", "devops"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Monitoring",
+]
+# 运行时零第三方依赖
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+vpsctl = "vpsctl.cli:main"
+
+[tool.setuptools]
+packages = ["vpsctl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
